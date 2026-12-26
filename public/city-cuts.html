@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Cuts · 對拍剪輯表</title>
+<style>
+body{background:#101c25;color:#eff7ed;font:17px/1.6 system-ui;max-width:680px;margin:5vh auto;padding:20px}
+small,b{color:#adf7b1}label{display:inline-grid;margin:0 14px 12px 0}
+input,button{font:inherit;border:0;border-radius:8px;padding:10px;width:110px}
+button{background:#adf7b1;width:auto;cursor:pointer}article{background:#213644;padding:18px;border-radius:16px;margin:18px 0}
+strong{font-size:32px}pre{overflow:auto;max-height:35vh}h1{line-height:1.2}
+</style>
+<small>HUNAG　 /　 CITY CUTS　01</small>
+<h1>一段街景，幾拍換一次鏡頭？</h1>
+<p>把和弦工具量到的 BPM 填進來。從第一拍開始，每小節標一個剪接點。</p>
+<label>片長（秒）<input type=number id=seconds value=15 min=1 max=600 step=.01 required></label>
+<label>速度 BPM<input type=number id=tempo value=128 min=20 max=300 step=.1 required></label>
+<label>每小節拍數<input type=number id=meter value=4 min=1 max=12 required></label>
+<article><div id=result aria-live=polite></div><pre id=preview></pre><button id=save>下載剪接點 CSV</button></article>
+做音樂的人，做城市的人<br>固定速度，從 0 秒起算。時間為秒，未對齊影格。片尾不另算新鏡頭。離線運算，不上傳素材。
+<script>
+function cuts(seconds,bpm,meter){
+  const bar=60*meter/bpm;
+  const count=Math.floor(seconds/bar+1e-9);
+  const tail=Math.max(0,seconds-count*bar);
+  const marks=Array.from({length:count+Number(tail>1e-8)},(_,i)=>[
+    i+1,(i*bar).toFixed(3),Math.min(seconds,(i+1)*bar).toFixed(3)
+  ]);
+  return {count,tail,marks};
+}
+const get=id=>document.getElementById(id);
+function render(){
+  const fields=['seconds','tempo','meter'].map(get);
+  const invalid=fields.some(f=>!f.validity.valid);
+  get('save').disabled=invalid;
+  get('preview').textContent='';
+  if(invalid){
+    get('result').textContent='片長 1–600 秒、速度 20–300 BPM、每小節 1–12 整數拍。';
+    return;
+  }
+  const {count,tail,marks}=cuts(...fields.map(f=>f.valueAsNumber));
+  get('result').innerHTML='<strong>'+count+' 個完整小節</strong><br>尾段 '+tail.toFixed(3)+' 秒';
+  const rows=marks.map(row=>row.join(','));
+  get('preview').textContent=['Shot,Start_s,End_s',...rows].join('\n');
+}
+document.addEventListener('input',render);
+get('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([get('preview').textContent],{type:'text/csv'}));
+  link.download='city-cuts.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script></html>

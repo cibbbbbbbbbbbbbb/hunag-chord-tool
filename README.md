@@ -1,5 +1,31 @@
 # 胡安格和弦小工具｜Hunag Chord Tool
 
+**做音樂的人，做城市的人** · 胡安格 HUNAG
+
+把街景剪進節拍，把音樂靈感做成能用的工具。  
+[合作私訊 @hunagsing](https://www.instagram.com/hunagsing/) · 互動音樂網頁、品牌體驗、工作流程原型。歡迎附上使用情境、預計交付日和預算範圍。請勿傳送機密資料。
+
+### City Cuts · 從和弦到剪接表
+
+[下載單檔工具](public/city-cuts.html)（開啟檔案頁，下載原始檔後用瀏覽器打開），或執行下方開發指令後前往 `/city-cuts.html`。無須上傳音檔。
+
+1. 在和弦工具用 Tap Tempo 量速度，輸入影片秒數、BPM 和每小節拍數。
+2. 試剪 15 秒城市片。128 BPM、每小節 4 拍，剛好 8 個小節，每 1.875 秒換景。改成 120 BPM，剩 7 個完整小節和 1 秒尾段。
+3. 下載 CSV 對照剪輯時間軸。第一拍從零開始，固定拍速，秒數取至毫秒，非逐格剪輯檔。變速或有前奏偏移時需自行校準。
+
+**City Cuts** converts a constant tempo into a CSV shot list. Open the standalone HTML offline. Check 15 seconds at 128 BPM in 4/4 for eight full bars. No audio analysis or frame snapping.
+
+### 精選開發作品 · Selected work
+
+| 需求 | 實作 | 可檢查的成果 |
+|---|---|---|
+| 寫歌與剪輯 | 本專案 | 和弦試聽、速度估算、CSV 分鏡時間 |
+| 製作會議交接 | [Meeting Action Extractor](https://github.com/cibbbbbbbbbbbbbb/meeting-action-extractor) | 逐字稿整理成可核對的負責人與期限 |
+| 文件檢索 | [RAG Doc QA](https://github.com/cibbbbbbbbbbbbbb/rag-doc-qa) | 回答附來源與檢索片段 |
+| 客服分流 | [AI Support Agent](https://github.com/cibbbbbbbbbbbbbb/ai-support-agent) | 信心不足時整理人工交接摘要 |
+
+
+
 ## 中文說明
 
 ### 做了什麼
